@@ -114,22 +114,31 @@
     ]);
   }
 
+  // يحوّل أي أرقام لاتينية يكتبها المستخدم إلى أرقام عربية أثناء الكتابة
+  function arabizeDigits(el) {
+    el.addEventListener('input', function () {
+      var v = el.value.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+      if (v !== el.value) el.value = v;
+    });
+    return el;
+  }
+
   function viewConv() {
     var wrap = h('section', {}, []);
     var todayD = new Date(todayIso + 'T00:00:00');
 
     // من هجري إلى ميلادي
-    var hYear = h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '4', id: 'cHY', value: ar(todayH.y) });
+    var hYear = arabizeDigits(h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '4', id: 'cHY', value: ar(todayH.y) }));
     var hMonth = h('select', { class: 'input', id: 'cHM' }, C.HIJRI_MONTHS.map(function (n, i) { return h('option', { value: String(i + 1), text: n }); }));
     hMonth.value = String(todayH.m);
-    var hDay = h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '2', id: 'cHD', value: ar(todayH.d) });
+    var hDay = arabizeDigits(h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '2', id: 'cHD', value: ar(todayH.d) }));
     var out1 = h('div', { class: 'out', id: 'cOut1', text: '' });
 
     // من ميلادي إلى هجري
-    var gDay = h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '2', id: 'cGD', value: ar(todayD.getDate()) });
+    var gDay = arabizeDigits(h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '2', id: 'cGD', value: ar(todayD.getDate()) }));
     var gMonth = h('select', { class: 'input', id: 'cGM' }, C.GREG_MONTHS.map(function (n, i) { return h('option', { value: String(i + 1), text: n }); }));
     gMonth.value = String(todayD.getMonth() + 1);
-    var gYear = h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '4', id: 'cGY', value: ar(todayD.getFullYear()) });
+    var gYear = arabizeDigits(h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '4', id: 'cGY', value: ar(todayD.getFullYear()) }));
     var out2 = h('div', { class: 'out', id: 'cOut2', text: '' });
 
     function pad2(n) { return (n < 10 ? '0' : '') + n; }
