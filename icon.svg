@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="تقويم">
+  <rect width="512" height="512" rx="96" fill="#0b3d5c"/>
+  <rect x="112" y="120" width="288" height="280" rx="28" fill="#ffffff"/>
+  <path d="M112 148a28 28 0 0 1 28-28h232a28 28 0 0 1 28 28v32H112z" fill="#c8a24a"/>
+  <rect x="176" y="100" width="16" height="52" rx="8" fill="#ffffff"/>
+  <rect x="320" y="100" width="16" height="52" rx="8" fill="#ffffff"/>
+  <g fill="#0b3d5c">
+    <rect x="144" y="212" width="48" height="32" rx="8"/><rect x="216" y="212" width="48" height="32" rx="8"/>
+    <rect x="288" y="212" width="48" height="32" rx="8"/><rect x="360" y="212" width="20" height="32" rx="8"/>
+    <rect x="144" y="272" width="48" height="32" rx="8"/><rect x="216" y="272" width="48" height="32" rx="8"/>
+    <rect x="288" y="272" width="48" height="32" rx="8"/><rect x="360" y="272" width="20" height="32" rx="8"/>
+    <rect x="144" y="332" width="48" height="32" rx="8"/><rect x="216" y="332" width="48" height="32" rx="8"/>
+    <rect x="288" y="332" width="48" height="32" rx="8"/>
+  </g>
+</svg>
