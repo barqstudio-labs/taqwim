@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقويم — التاريخ الهجري والميلادي في مكان واحد</title>
+<meta name="description" content="تقويم هجري وميلادي بالعربي: اعرف تاريخ اليوم بالهجري، حوّل أي تاريخ، وشوف المناسبات الإسلامية القادمة. يشتغل بدون إنترنت.">
+<meta name="theme-color" content="#0b3d5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <div>
+        <b>تقويم</b>
+        <span class="small">هجري وميلادي</span>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-go="cal" type="button">التقويم</button>
+      <button class="tab" data-go="conv" type="button">تحويل تاريخ</button>
+      <button class="tab" data-go="occ" type="button">المناسبات</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap foot">
+  <p class="small muted">التحويل على تقويم أم القرى، والتقويم يعمل محليًا ولا يرسل بيانات.</p>
+  <p class="small muted">مبني على مكتبتي moment-hijri و moment، وكلتاهما برخصة MIT. التفاصيل في ملف NOTICE</p>
+</footer>
+<script src="moment.min.js"></script>
+<script src="moment-hijri.js"></script>
+<script src="taqwim-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
