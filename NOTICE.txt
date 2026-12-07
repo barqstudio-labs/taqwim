@@ -1,0 +1,26 @@
+تقويم (Taqwim)
+==============
+
+هذا المشروع يستخدم مكوّنات مفتوحة المصدر بدون تعديل في ملفاتها:
+
+1) moment-hijri
+   الملف: moment-hijri.js
+   المؤلف: Suhail Alkowaileet
+   المصدر: https://github.com/xsoh/moment-hijri
+   الرخصة: MIT — النص الكامل في LICENSE-moment-hijri.txt
+   التعديلات: لا شيء. الملف مضمّن كما هو.
+
+2) moment.js
+   الملف: moment.min.js
+   المؤلف: OpenJS Foundation and other contributors
+   المصدر: https://github.com/moment/moment
+   الرخصة: MIT — النص الكامل في LICENSE-moment.txt
+   التعديلات: لا شيء. الملف مضمّن كما هو.
+
+ما أضفناه نحن (رخصة MIT، انظر LICENSE):
+- taqwim-core.js: غلاف عربي لواجهة التقويم (شبكة الشهر، أسماء الشهور والأيام، المناسبات، فروق الأيام).
+- app.js و styles.css و index.html: واجهة عربية RTL، عرض هجري/ميلادي، تحويل تواريخ، صفحة المناسبات.
+- manifest.webmanifest و sw.js و الأيقونات: دعم PWA والعمل بدون إنترنت.
+- test.js: اختبارات آلية للمنطق والتحويل.
+
+بيانات التقويم: تقويم أم القرى (المعتمد في السعودية).
