@@ -1,4 +1,4 @@
-var CACHE = 'taqwim-v1';
+var CACHE = 'taqwim-v2';
 var FILES = ['./', 'index.html', 'styles.css', 'app.js', 'taqwim-core.js', 'moment.min.js', 'moment-hijri.js', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

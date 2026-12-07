@@ -6,6 +6,18 @@
 }(typeof self !== 'undefined' ? self : this, function (moment) {
   'use strict';
 
+  // يحوّل الأرقام العربية أو اللاتينية إلى عدد صحيح (يرجع NaN لو مش رقم)
+  function toInt(v) {
+    if (typeof v === 'number') return Number.isInteger(v) ? v : NaN;
+    var s = String(v === null || v === undefined ? '' : v)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u066C\u060C\s,]/g, '')
+      .replace(/\u066B/g, '.');
+    if (!/^[0-9]+$/.test(s)) return NaN;
+    return parseInt(s, 10);
+  }
+
   var HIJRI_MONTHS = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
     'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
   var WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -146,7 +158,7 @@
   }
 
   return {
-    HIJRI_MONTHS: HIJRI_MONTHS, GREG_MONTHS: GREG_MONTHS, WEEKDAYS: WEEKDAYS, WEEKDAYS_SHORT: WEEKDAYS_SHORT, OCCASIONS: OCCASIONS,
+    toInt: toInt, HIJRI_MONTHS: HIJRI_MONTHS, GREG_MONTHS: GREG_MONTHS, WEEKDAYS: WEEKDAYS, WEEKDAYS_SHORT: WEEKDAYS_SHORT, OCCASIONS: OCCASIONS,
     isoOf: isoOf, parseISO: parseISO, today: today,
     hijriOf: hijriOf, gregorianOf: gregorianOf,
     daysInHijriMonth: daysInHijriMonth, daysInGregMonth: daysInGregMonth,

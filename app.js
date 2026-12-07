@@ -116,36 +116,51 @@
 
   function viewConv() {
     var wrap = h('section', {}, []);
-    var hYear = h('input', { class: 'input', type: 'number', id: 'cHY', value: String(todayH.y), min: '1300', max: '1600' });
+    var todayD = new Date(todayIso + 'T00:00:00');
+
+    // من هجري إلى ميلادي
+    var hYear = h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '4', id: 'cHY', value: ar(todayH.y) });
     var hMonth = h('select', { class: 'input', id: 'cHM' }, C.HIJRI_MONTHS.map(function (n, i) { return h('option', { value: String(i + 1), text: n }); }));
     hMonth.value = String(todayH.m);
-    var hDay = h('input', { class: 'input', type: 'number', id: 'cHD', value: String(todayH.d), min: '1', max: '30' });
+    var hDay = h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '2', id: 'cHD', value: ar(todayH.d) });
     var out1 = h('div', { class: 'out', id: 'cOut1', text: '' });
-    var gIn = h('input', { class: 'input', type: 'date', id: 'cG', value: todayIso });
+
+    // من ميلادي إلى هجري
+    var gDay = h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '2', id: 'cGD', value: ar(todayD.getDate()) });
+    var gMonth = h('select', { class: 'input', id: 'cGM' }, C.GREG_MONTHS.map(function (n, i) { return h('option', { value: String(i + 1), text: n }); }));
+    gMonth.value = String(todayD.getMonth() + 1);
+    var gYear = h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '4', id: 'cGY', value: ar(todayD.getFullYear()) });
     var out2 = h('div', { class: 'out', id: 'cOut2', text: '' });
 
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
     function fromHijri() {
-      var iso = C.gregorianOf({ y: +hYear.value, m: +hMonth.value, d: +hDay.value });
+      var hh = { y: C.toInt(hYear.value), m: +hMonth.value, d: C.toInt(hDay.value) };
+      var iso = C.gregorianOf(hh);
       out1.textContent = iso ? ar(C.formatGreg(iso)) + ' — ' + C.WEEKDAYS[new Date(iso + 'T00:00:00').getDay()] : 'تاريخ هجري غير صحيح.';
       out1.className = 'out' + (iso ? '' : ' err');
     }
     function fromGreg() {
-      var hh = C.hijriOf(gIn.value);
-      out2.textContent = hh ? ar(C.formatHijri(hh)) + ' — ' + C.WEEKDAYS[new Date(gIn.value + 'T00:00:00').getDay()] : 'تاريخ ميلادي غير صحيح.';
+      var d = C.toInt(gDay.value), m = +gMonth.value, y = C.toInt(gYear.value);
+      var iso = (y >= 1900 && y <= 2200 && d >= 1 && d <= 31) ? y + '-' + pad2(m) + '-' + pad2(d) : '';
+      var hh = iso ? C.hijriOf(iso) : null;
+      out2.textContent = hh ? ar(C.formatHijri(hh)) + ' — ' + C.WEEKDAYS[new Date(iso + 'T00:00:00').getDay()] : 'تاريخ ميلادي غير صحيح.';
       out2.className = 'out' + (hh ? '' : ' err');
     }
     [hYear, hMonth, hDay].forEach(function (el) { el.addEventListener('change', fromHijri); el.addEventListener('input', fromHijri); });
-    gIn.addEventListener('change', fromGreg); gIn.addEventListener('input', fromGreg);
+    [gDay, gMonth, gYear].forEach(function (el) { el.addEventListener('change', fromGreg); el.addEventListener('input', fromGreg); });
     fromHijri(); fromGreg();
 
     wrap.appendChild(h('div', { class: 'card' }, [
       h('h3', { class: 'h3', text: 'من هجري إلى ميلادي' }),
       h('div', { class: 'three' }, [hYear, hMonth, hDay]),
+      h('p', { class: 'muted small', text: 'السنة ثم الشهر ثم اليوم.' }),
       out1
     ]));
     wrap.appendChild(h('div', { class: 'card' }, [
       h('h3', { class: 'h3', text: 'من ميلادي إلى هجري' }),
-      gIn,
+      h('div', { class: 'three' }, [gDay, gMonth, gYear]),
+      h('p', { class: 'muted small', text: 'يوم / شهر / سنة.' }),
       out2
     ]));
     wrap.appendChild(h('p', { class: 'muted small', text: 'التحويل على تقويم أم القرى، وهو المعتمد في السعودية ويقارب الرؤية في مصر.' }));

@@ -110,5 +110,9 @@ eq(C.daysBetween('2026-12-07', '2026-12-01'), -6, 'فرق سالب');
 eq(C.daysBetween('bad', '2026-12-01'), null, 'فرق بتاريخ غلط');
 eq(C.daysBetween('2026-02-18', '2026-03-20'), 30, 'رمضان ٣٠ يوم');
 
+eq(C.toInt('١٤٤٨'), 1448, 'السنة العربية بتتحول');
+eq(C.toInt('12'), 12, 'اللاتيني بيتحول');
+ok(isNaN(C.toInt('abc')), 'النص مش رقم');
+
 console.log(pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }
