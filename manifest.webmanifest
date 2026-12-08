@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0b3d5c",
+  "background_color": "#f5f1ea",
+  "theme_color": "#724100",
   "description": "تقويم هجري وميلادي بالعربي، تحويل تواريخ، والمناسبات الإسلامية. يشتغل بدون إنترنت.",
   "icons": [
     {
