@@ -80,7 +80,8 @@
           </div>
         </div>
         <div class="topbar-foot">
-          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="الوضع الليلي">
+          <button class="h-action" id="h-conv" type="button" aria-label="تحويل تاريخ">تحويل تاريخ</button>
+            <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="الوضع الليلي">
             <svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>
           </button>
         </div>
@@ -103,5 +104,6 @@
   <script src="moment-hijri.js"></script>
   <script src="taqwim-core.js"></script>
   <script src="app.js"></script>
+<script>(function(){var b=document.getElementById('h-conv');if(!b)return;b.addEventListener('click',function(){if(window.__taqwim&&window.__taqwim.setView)window.__taqwim.setView('conv');b.classList.add('on');});document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tab');if(t&&t.getAttribute('data-go')!=='conv')b.classList.remove('on');});})();</script>
 </body>
 </html>
