@@ -1,0 +1,8 @@
+/* ---------- تشريح الغلاف (مواصفة ٩ ديسمبر) — تقويم ---------- */
+/* المحور ١ — h-standard: ٦٠px · عنوان ١٨ · مربع ٣٦ (القيمة في التوكن) */
+:root { --header-h: 60px; }
+.topbar { min-height: var(--header-h); }
+.brand-mark { width: 36px; height: 36px; }
+.brand-name { font-size: 18px; }
+/* المحور ٢ — زاوية الكارت ٢٤px (شبكات وخلايا) + المحور ٣ — حشو ١٢px */
+.card, .card.detail { border-radius: var(--r-xl); padding: var(--s-3); }
