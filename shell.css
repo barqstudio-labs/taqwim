@@ -6,3 +6,9 @@
 .brand-name { font-size: 18px; }
 /* المحور ٢ — زاوية الكارت ٢٤px (شبكات وخلايا) + المحور ٣ — حشو ١٢px */
 .card, .card.detail { border-radius: var(--r-xl); padding: var(--s-3); }
+
+/* المحور ٤ — الإجراء الأساسي في الهيدر (تحويل تاريخ)، والتاب بتاعه بيتشال عشان مفيش زرارين لنفس الحاجة */
+.h-action { min-height: 34px; padding: 0 10px; border-radius: var(--r-md); border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--ink-1); font: 600 13px/1 system-ui, sans-serif; cursor: pointer; }
+.h-action.on { background: var(--accent); color: var(--on-accent, #fff); border-color: transparent; }
+.tabs [data-go="conv"] { display: none; }
