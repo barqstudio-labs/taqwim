@@ -1329,7 +1329,7 @@ main { display: grid; gap: var(--s-4); padding-bottom: var(--s-8); }
   font: inherit; transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease);
 }
 .day:hover { border-color: var(--a-400); }
-.day.out { background: transparent; color: var(--ink-3); opacity: .65; }
+.day.out { background: transparent; color: var(--ink-2); opacity: .85; }
 .day.today { border-color: var(--a-500); }
 .day.sel { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .day .d-num { font-size: var(--t-4); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
