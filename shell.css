@@ -52,3 +52,6 @@ input[type="range"] { height: 44px !important; }
     scroll-behavior: auto !important;
   }
 }
+
+/* a11y: hub footer link */
+p.hub-foot a, .hub-foot a { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
